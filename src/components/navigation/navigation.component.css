@@ -78,7 +78,7 @@
   min-width: 0;
   margin-left: var(--eink-size-16);
   border: none;
-  border-top: var(--eink-border-thin);
+  background-color: transparent;
 }
 
 .eink-navigation-item__submenu-list {
@@ -98,9 +98,35 @@
 }
 
 .eink-navigation-item__trigger--open,
+.eink-navigation-item__trigger--current,
 .eink-navigation-item__trigger:focus-visible {
   background-color: var(--eink-color-primary);
   color: var(--eink-color-secondary);
+}
+
+.eink-navigation-item__trigger--current {
+  font-weight: bold;
+}
+
+/*
+ * Inline submenus stay open as part of the sidebar's structure, so an open
+ * trigger is shown by its chevron and a bold label rather than inverted;
+ * inversion is reserved for the current item and keyboard focus.
+ */
+.eink-navigation--vertical
+  .eink-navigation-item__trigger--open:not(.eink-navigation-item__trigger--current):not(
+    :focus-visible
+  ) {
+  background-color: transparent;
+  color: var(--eink-color-primary);
+  font-weight: bold;
+}
+
+.eink-navigation--vertical.eink-navigation--with-background
+  .eink-navigation-item__trigger--open:not(.eink-navigation-item__trigger--current):not(
+    :focus-visible
+  ) {
+  background-color: var(--eink-color-secondary);
 }
 
 .eink-navigation-item__submenu .eink-navigation-item__submenu {
@@ -114,6 +140,13 @@
 
 .eink-navigation-item__submenu-list .eink-navigation-item + .eink-navigation-item {
   border-top: var(--eink-border-thin);
+}
+
+.eink-navigation--no-submenu-dividers
+  .eink-navigation-item__submenu-list
+  .eink-navigation-item
+  + .eink-navigation-item {
+  border-top: none;
 }
 
 .eink-navigation--horizontal

@@ -79,6 +79,17 @@ export interface NavigationItemProps
   target?: string;
   /** Nested {@link Navigation.Item} elements. When present, this item opens a submenu instead of calling `onSelect`. */
   children?: ReactNode;
+  /**
+   * Whether the submenu is open. Controlled: when provided, the item no
+   * longer manages its open state and calls `onOpenChange` instead.
+   */
+  open?: boolean;
+  /** Whether the submenu starts open. Uncontrolled; ignored when `open` is provided. Defaults to `false`. */
+  defaultOpen?: boolean;
+  /** Called with the next open state whenever the submenu would open or close. */
+  onOpenChange?: (open: boolean) => void;
+  /** Marks the item as the current location: highlighted and exposed as `aria-current="page"`. */
+  current?: boolean;
 }
 
 /** @internal Props injected by {@link NavigationListItems} into each rendered {@link Navigation.Item}. */
@@ -92,12 +103,14 @@ interface NavigationItemInternalProps {
  * Single entry of a {@link Navigation} list. Can only be used inside
  * {@link Navigation}, which reads its `target` to report clicks. When given
  * nested `Navigation.Item` elements as `children`, it opens a submenu
- * instead of calling `onSelect`.
+ * instead of calling `onSelect`. The submenu's open state is uncontrolled
+ * (`defaultOpen`) or controlled (`open` + `onOpenChange`); `current` marks
+ * the item for the page being shown.
  *
  * @example
  * ```tsx
- * <Navigation.Item target="/settings" icon="settings" label="Settings" />
- * <Navigation.Item label="Products">
+ * <Navigation.Item target="/settings" icon="settings" label="Settings" current />
+ * <Navigation.Item label="Products" defaultOpen>
  *   <Navigation.Item target="/products/new" label="New" />
  * </Navigation.Item>
  * ```
@@ -109,6 +122,10 @@ function NavigationItem(props: NavigationItemProps & NavigationItemInternalProps
     icon,
     target,
     children,
+    open: controlledOpen,
+    defaultOpen = false,
+    onOpenChange,
+    current = false,
     __navIndex = 0,
     __tabIndex = -1,
     __onFocus,
@@ -118,7 +135,10 @@ function NavigationItem(props: NavigationItemProps & NavigationItemInternalProps
   const { onSelect, rootOrientation } = useContext(NavigationContext);
   const { orientation: listOrientation } = useContext(NavigationListContext);
   const isInlineSubmenu = rootOrientation === "vertical";
-  const [isOpen, setIsOpen] = useState(false);
+  const isControlled = controlledOpen !== undefined;
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
+  const isOpen = isControlled ? controlledOpen : uncontrolledOpen;
+  const focusOnOpen = useRef(false);
 
   const itemRef = useRef<HTMLLIElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -128,8 +148,18 @@ function NavigationItem(props: NavigationItemProps & NavigationItemInternalProps
   const hasSubmenu = subItems.length > 0;
   const keys = KEY_MAP[listOrientation];
 
+  const setOpen = (next: boolean, moveFocus = false) => {
+    focusOnOpen.current = next && moveFocus;
+    if (!isControlled) {
+      setUncontrolledOpen(next);
+    }
+    onOpenChange?.(next);
+  };
+  const setOpenRef = useRef(setOpen);
+  setOpenRef.current = setOpen;
+
   const closeSubmenu = (refocus: boolean) => {
-    setIsOpen(false);
+    setOpen(false);
     if (refocus) {
       triggerRef.current?.focus();
     }
@@ -139,20 +169,29 @@ function NavigationItem(props: NavigationItemProps & NavigationItemInternalProps
     if (!isOpen) {
       return;
     }
-    submenuRef.current?.querySelector<HTMLButtonElement>(".eink-navigation-item__trigger")?.focus();
-
+    if (focusOnOpen.current) {
+      focusOnOpen.current = false;
+      submenuRef.current
+        ?.querySelector<HTMLButtonElement>(".eink-navigation-item__trigger")
+        ?.focus();
+    }
+    // Inline (vertical) submenus are part of the page structure and stay open;
+    // only flyouts are dismissed by clicking elsewhere.
+    if (isInlineSubmenu) {
+      return;
+    }
     const handleOutsideClick = (event: MouseEvent) => {
       if (!itemRef.current?.contains(event.target as Node)) {
-        setIsOpen(false);
+        setOpenRef.current(false);
       }
     };
     document.addEventListener("mousedown", handleOutsideClick);
     return () => document.removeEventListener("mousedown", handleOutsideClick);
-  }, [isOpen]);
+  }, [isOpen, isInlineSubmenu]);
 
   const handleClick = () => {
     if (hasSubmenu) {
-      setIsOpen((current) => !current);
+      setOpen(!isOpen, true);
       return;
     }
     if (target !== undefined) {
@@ -164,7 +203,7 @@ function NavigationItem(props: NavigationItemProps & NavigationItemInternalProps
     if (hasSubmenu && !isOpen && event.key === keys.open) {
       event.preventDefault();
       event.stopPropagation();
-      setIsOpen(true);
+      setOpen(true, true);
     } else if (hasSubmenu && isOpen && (event.key === keys.close || event.key === "Escape")) {
       event.preventDefault();
       event.stopPropagation();
@@ -173,8 +212,8 @@ function NavigationItem(props: NavigationItemProps & NavigationItemInternalProps
   };
 
   const handleBlur = (event: FocusEvent<HTMLLIElement>) => {
-    if (isOpen && !itemRef.current?.contains(event.relatedTarget as Node)) {
-      setIsOpen(false);
+    if (!isInlineSubmenu && isOpen && !itemRef.current?.contains(event.relatedTarget as Node)) {
+      setOpen(false);
     }
   };
 
@@ -189,13 +228,15 @@ function NavigationItem(props: NavigationItemProps & NavigationItemInternalProps
         type="button"
         ref={triggerRef}
         role="menuitem"
-        className={cx("eink-navigation-item__trigger", [
-          "eink-navigation-item__trigger--open",
-          isOpen,
-        ])}
+        className={cx(
+          "eink-navigation-item__trigger",
+          ["eink-navigation-item__trigger--open", isOpen],
+          ["eink-navigation-item__trigger--current", current],
+        )}
         tabIndex={__tabIndex}
         aria-haspopup={hasSubmenu ? "menu" : undefined}
         aria-expanded={hasSubmenu ? isOpen : undefined}
+        aria-current={current ? "page" : undefined}
         onFocus={__onFocus}
         onClick={handleClick}
         onKeyDown={handleKeyDown}
@@ -323,6 +364,8 @@ export interface NavigationProps
   withBackground?: boolean;
   /** Whether the outer container stretches to fill its parent's width. Defaults to `true`. */
   fullWidth?: boolean;
+  /** Whether items inside submenus are separated by divider lines. Top-level dividers are unaffected. Defaults to `true`. */
+  withSubmenuDividers?: boolean;
   /** {@link Navigation.Item} elements making up the list. */
   children: ReactNode;
   /** Called with the `target` and index of the {@link Navigation.Item} that was clicked. */
@@ -357,6 +400,7 @@ export function Navigation({
   withBorder = true,
   withBackground = false,
   fullWidth = true,
+  withSubmenuDividers = true,
   onSelect,
   children,
   ...rest
@@ -369,6 +413,7 @@ export function Navigation({
           ["eink-navigation--no-border", !withBorder],
           ["eink-navigation--with-background", withBackground],
           ["eink-navigation--full-width", fullWidth],
+          ["eink-navigation--no-submenu-dividers", !withSubmenuDividers],
           [className ?? "", !!className],
         )}
         {...rest}

@@ -1,6 +1,6 @@
 {
   "name": "e-ink-ui-lib",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "description": "UI library for e-ink screens and tablets",
   "keywords": [
     "react",
@@ -60,9 +60,9 @@
     "check": "npm run lint && npm run test && npm run build"
   },
   "peerDependencies": {
+    "@testing-library/react": "^16.0.0",
     "react": "^18.0.0 || ^19.0.0",
-    "react-dom": "^18.0.0 || ^19.0.0",
-    "@testing-library/react": "^16.0.0"
+    "react-dom": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
