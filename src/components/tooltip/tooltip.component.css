@@ -1,0 +1,130 @@
+.eink-tooltip__trigger {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  text-decoration-line: underline;
+  text-decoration-color: var(--eink-color-primary);
+  text-decoration-thickness: var(--eink-border-width-medium);
+  text-underline-offset: var(--eink-size-4);
+}
+
+.eink-tooltip__trigger--wavy {
+  text-decoration-style: wavy;
+}
+
+.eink-tooltip__trigger--solid {
+  text-decoration-style: solid;
+}
+
+.eink-tooltip__trigger:focus-visible {
+  outline: var(--eink-border-medium);
+  outline-offset: var(--eink-size-2);
+}
+
+.eink-tooltip {
+  position: fixed;
+  inset: auto;
+  margin: var(--eink-size-8);
+  box-sizing: border-box;
+  width: max-content;
+  max-inline-size: min(var(--eink-size-320), calc(100vw - 2 * var(--eink-size-8)));
+  padding: var(--eink-size-12);
+  border: var(--eink-border-medium);
+  background-color: var(--eink-color-background);
+  color: var(--eink-color-primary);
+  font-family: var(--eink-font-family-main);
+  font-size: var(--eink-font-size-default);
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: start;
+  white-space: normal;
+  overflow: visible;
+  cursor: pointer;
+}
+
+.eink-tooltip:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eink-size-8);
+}
+
+.eink-tooltip--top {
+  position-area: top;
+  position-try-fallbacks:
+    flip-block,
+    top span-right,
+    top span-left,
+    bottom span-right,
+    bottom span-left;
+}
+
+.eink-tooltip--bottom {
+  position-area: bottom;
+  position-try-fallbacks:
+    flip-block,
+    bottom span-right,
+    bottom span-left,
+    top span-right,
+    top span-left;
+}
+
+.eink-tooltip--left {
+  position-area: left;
+  position-try-fallbacks: flip-inline, bottom, top;
+}
+
+.eink-tooltip--right {
+  position-area: right;
+  position-try-fallbacks: flip-inline, bottom, top;
+}
+
+.eink-tooltip__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--eink-size-8);
+}
+
+.eink-tooltip__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eink-size-2);
+}
+
+.eink-tooltip__title {
+  font-weight: 700;
+  font-size: var(--eink-size-16);
+}
+
+.eink-tooltip__subtitle {
+  font-size: var(--eink-size-14);
+  color: var(--eink-color-grey-30);
+}
+
+.eink-tooltip__body {
+  display: block;
+}
+
+/* Without anchor positioning the panel becomes a sheet at the bottom of the viewport. */
+@supports not (anchor-name: --eink-tooltip) {
+  .eink-tooltip {
+    inset: auto var(--eink-size-8) var(--eink-size-8);
+    width: auto;
+    max-inline-size: none;
+    margin: 0;
+  }
+}
+
+/* Without the Popover API the panel must never show inline in the text. */
+@supports not selector(:popover-open) {
+  .eink-tooltip {
+    display: none;
+  }
+}
