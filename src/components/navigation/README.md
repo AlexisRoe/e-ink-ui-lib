@@ -4,7 +4,7 @@ title: "Navigation"
 description: "List of navigation entries laid out vertically or horizontally, with nested items opening inline or flyout submenus and full roving-tabindex keyboard support."
 tags: [react, e-ink, ui-component, okf-v0.2]
 resource: "src/components/navigation/navigation.component.tsx"
-version: "1.0.0"
+version: "1.1.0"
 created_by: "agent:claude-sonnet-5" (2026-09-14T10:00:00Z)
 reviewed_by: "user:a.roehrling" (2026-09-14T18:19:01.260Z)
 ---
@@ -20,14 +20,17 @@ reviewed_by: "user:a.roehrling" (2026-09-14T18:19:01.260Z)
 - `Navigation.Item` entries with a `label`, optional `icon`, and a `target` string passed to `onSelect` on click
 - Nesting `Navigation.Item` children inside another item turns it into a submenu trigger instead of a navigable leaf: in the vertical orientation, submenus unfold inline (indented, `role="menu"`) below their trigger; in the horizontal orientation, top-level submenus open as an absolutely-positioned dropdown flyout
 - Full roving-tabindex keyboard navigation: the orientation's forward/backward arrow keys move between siblings (wrapping), the perpendicular arrow key opens a submenu, `Home`/`End` jump to first/last item, `Escape` or the closing arrow key closes an open submenu and refocuses its trigger
-- Closes an open submenu on outside click or on blur outside the item
+- Submenu open state is uncontrolled (`defaultOpen`, defaults to `false`) or controlled (`open` + `onOpenChange`), so a router can keep the branch containing the current page expanded
+- `current` marks the item for the page being shown: inverted and bold, exposed as `aria-current="page"`
+- Vertical inline submenus stay open until toggled (trigger click, `Escape`, or the closing arrow key); horizontal flyouts also close on outside click or on blur outside the item
+- Focus moves into a submenu only when the user opens it (click or arrow key), never when it is opened through `defaultOpen`/`open`
 - `withBorder` (default `true`), `withBackground` (default `false`, transparent otherwise), and `fullWidth` (default `true`) toggle the outer `<nav>` container's appearance
 
 ---
 
 ## Code Conventions
 - Uses `cx()` from `src/utils/cx.utils.ts` to build the root `<nav>`'s class list and the item trigger/submenu modifier classes
-- BEM classes prefixed `eink-`: block `.eink-navigation`, elements `__list`; the item is its own block `.eink-navigation-item` with elements `__trigger`, `__icon`, `__label`, `__chevron`, `__submenu`, `__submenu-list`; modifiers `.eink-navigation--vertical`/`--horizontal`, `--no-border`, `--with-background`, `--full-width`, `.eink-navigation-item__trigger--open`, `.eink-navigation-item__submenu--inline`
+- BEM classes prefixed `eink-`: block `.eink-navigation`, elements `__list`; the item is its own block `.eink-navigation-item` with elements `__trigger`, `__icon`, `__label`, `__chevron`, `__submenu`, `__submenu-list`; modifiers `.eink-navigation--vertical`/`--horizontal`, `--no-border`, `--with-background`, `--full-width`, `.eink-navigation-item__trigger--open`, `.eink-navigation-item__trigger--current`, `.eink-navigation-item__submenu--inline`
 - Imports its own stylesheet via `import "./navigation.component.css"`
 - Reuses the shared `Icon` component (`src/components/icons/icon.tsx`) for item icons and submenu chevrons
 - Uses React Context (`NavigationContext` for `onSelect`/root orientation, `NavigationListContext` for the current list's orientation) to coordinate nested items and lists instead of prop drilling

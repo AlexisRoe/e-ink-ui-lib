@@ -113,3 +113,56 @@ export const NotFullWidth: Story = {
     </div>
   ),
 };
+
+/**
+ * A sidebar tree with the current location highlighted: submenus are
+ * controlled so the branch containing the current page starts open, and
+ * inline submenus stay open while other items are clicked.
+ */
+export const TreeWithCurrentItem: Story = {
+  args: {
+    orientation: "vertical",
+    children: null,
+  },
+  render: function Render(args) {
+    const [current, setCurrent] = useState("/course/1-2");
+    const [openIds, setOpenIds] = useState<Record<string, boolean>>({ course: true, "1": true });
+    const openProps = (id: string) => ({
+      open: openIds[id] ?? false,
+      onOpenChange: (open: boolean) => setOpenIds((ids) => ({ ...ids, [id]: open })),
+    });
+    return (
+      <Navigation {...args} onSelect={setCurrent}>
+        <Navigation.Item target="/" icon="home" label="Home" current={current === "/"} />
+        <Navigation.Item label="Course" icon="list" {...openProps("course")}>
+          <Navigation.Item target="/course" label="Overview" current={current === "/course"} />
+          <Navigation.Item label="1. Basics" {...openProps("1")}>
+            <Navigation.Item
+              target="/course/1-1"
+              label="1.1 Terms"
+              current={current === "/course/1-1"}
+            />
+            <Navigation.Item
+              target="/course/1-2"
+              label="1.2 Laws"
+              current={current === "/course/1-2"}
+            />
+          </Navigation.Item>
+          <Navigation.Item label="2. Standards" {...openProps("2")}>
+            <Navigation.Item
+              target="/course/2-1"
+              label="2.1 ISO 27001"
+              current={current === "/course/2-1"}
+            />
+          </Navigation.Item>
+        </Navigation.Item>
+        <Navigation.Item
+          target="/settings"
+          icon="settings"
+          label="Settings"
+          current={current === "/settings"}
+        />
+      </Navigation>
+    );
+  },
+};

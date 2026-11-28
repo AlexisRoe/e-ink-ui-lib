@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { Navigation } from "./navigation.component";
 
@@ -111,5 +112,117 @@ describe("Navigation", () => {
     expect(container.querySelector(".eink-navigation")).toHaveClass(
       "eink-navigation--with-background",
     );
+  });
+
+  it("renders a submenu expanded with defaultOpen without moving focus", () => {
+    render(
+      <Navigation>
+        <Navigation.Item label="Products" defaultOpen>
+          <Navigation.Item target="/products/new" label="New" />
+        </Navigation.Item>
+      </Navigation>,
+    );
+
+    expect(screen.getByText("New")).not.toBeNull();
+    expect(screen.getByText("Products").closest("button")).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText("New").closest("button")).not.toHaveFocus();
+  });
+
+  it("follows the controlled open prop and reports changes via onOpenChange", () => {
+    const onOpenChange = vi.fn();
+    const { rerender } = render(
+      <Navigation>
+        <Navigation.Item label="Products" open={false} onOpenChange={onOpenChange}>
+          <Navigation.Item target="/products/new" label="New" />
+        </Navigation.Item>
+      </Navigation>,
+    );
+
+    fireEvent.click(screen.getByText("Products"));
+    expect(onOpenChange).toHaveBeenCalledWith(true);
+    expect(screen.queryByText("New")).toBeNull();
+
+    rerender(
+      <Navigation>
+        <Navigation.Item label="Products" open onOpenChange={onOpenChange}>
+          <Navigation.Item target="/products/new" label="New" />
+        </Navigation.Item>
+      </Navigation>,
+    );
+    expect(screen.getByText("New")).not.toBeNull();
+  });
+
+  it("toggles a controlled submenu when the parent updates open", () => {
+    function Controlled() {
+      const [open, setOpen] = useState(false);
+      return (
+        <Navigation>
+          <Navigation.Item label="Products" open={open} onOpenChange={setOpen}>
+            <Navigation.Item target="/products/new" label="New" />
+          </Navigation.Item>
+        </Navigation>
+      );
+    }
+    render(<Controlled />);
+
+    fireEvent.click(screen.getByText("Products"));
+    expect(screen.getByText("New")).not.toBeNull();
+    fireEvent.click(screen.getByText("Products"));
+    expect(screen.queryByText("New")).toBeNull();
+  });
+
+  it("marks the current item with aria-current and the current modifier", () => {
+    render(
+      <Navigation>
+        <Navigation.Item target="/" label="Home" />
+        <Navigation.Item target="/settings" label="Settings" current />
+      </Navigation>,
+    );
+
+    const current = screen.getByText("Settings").closest("button");
+    expect(current).toHaveAttribute("aria-current", "page");
+    expect(current).toHaveClass("eink-navigation-item__trigger--current");
+    expect(screen.getByText("Home").closest("button")).not.toHaveAttribute("aria-current");
+  });
+
+  it("keeps a vertical inline submenu open on outside click and blur", () => {
+    render(
+      <>
+        <Navigation>
+          <Navigation.Item label="Products">
+            <Navigation.Item target="/products/new" label="New" />
+          </Navigation.Item>
+        </Navigation>
+        <button type="button">Outside</button>
+      </>,
+    );
+
+    fireEvent.click(screen.getByText("Products"));
+    const outside = screen.getByText("Outside");
+    fireEvent.mouseDown(outside);
+    fireEvent.blur(screen.getByText("New").closest("button") as HTMLButtonElement, {
+      relatedTarget: outside,
+    });
+
+    expect(screen.getByText("New")).not.toBeNull();
+  });
+
+  it("closes a horizontal flyout on outside click", () => {
+    render(
+      <>
+        <Navigation orientation="horizontal">
+          <Navigation.Item label="Products">
+            <Navigation.Item target="/products/new" label="New" />
+          </Navigation.Item>
+        </Navigation>
+        <button type="button">Outside</button>
+      </>,
+    );
+
+    fireEvent.click(screen.getByText("Products"));
+    expect(screen.getByText("New")).not.toBeNull();
+    fireEvent.mouseDown(screen.getByText("Outside"));
+
+    expect(screen.queryByText("New")).toBeNull();
   });
 });
