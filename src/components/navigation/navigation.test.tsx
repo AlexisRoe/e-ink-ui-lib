@@ -94,6 +94,23 @@ describe("Navigation", () => {
     expect(screen.getByText("Products").closest("button")).toHaveFocus();
   });
 
+  it("separates submenu items by default and drops that with withSubmenuDividers={false}", () => {
+    const tree = (
+      <Navigation.Item label="Products" defaultOpen>
+        <Navigation.Item target="/products/new" label="New" />
+      </Navigation.Item>
+    );
+    const { container, rerender } = render(<Navigation>{tree}</Navigation>);
+    expect(container.querySelector(".eink-navigation")).not.toHaveClass(
+      "eink-navigation--no-submenu-dividers",
+    );
+
+    rerender(<Navigation withSubmenuDividers={false}>{tree}</Navigation>);
+    expect(container.querySelector(".eink-navigation")).toHaveClass(
+      "eink-navigation--no-submenu-dividers",
+    );
+  });
+
   it("is transparent by default and gains a background with withBackground", () => {
     const { container, rerender } = render(
       <Navigation>

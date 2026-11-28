@@ -364,6 +364,8 @@ export interface NavigationProps
   withBackground?: boolean;
   /** Whether the outer container stretches to fill its parent's width. Defaults to `true`. */
   fullWidth?: boolean;
+  /** Whether items inside submenus are separated by divider lines. Top-level dividers are unaffected. Defaults to `true`. */
+  withSubmenuDividers?: boolean;
   /** {@link Navigation.Item} elements making up the list. */
   children: ReactNode;
   /** Called with the `target` and index of the {@link Navigation.Item} that was clicked. */
@@ -398,6 +400,7 @@ export function Navigation({
   withBorder = true,
   withBackground = false,
   fullWidth = true,
+  withSubmenuDividers = true,
   onSelect,
   children,
   ...rest
@@ -410,6 +413,7 @@ export function Navigation({
           ["eink-navigation--no-border", !withBorder],
           ["eink-navigation--with-background", withBackground],
           ["eink-navigation--full-width", fullWidth],
+          ["eink-navigation--no-submenu-dividers", !withSubmenuDividers],
           [className ?? "", !!className],
         )}
         {...rest}

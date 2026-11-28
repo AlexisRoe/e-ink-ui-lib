@@ -24,13 +24,13 @@ reviewed_by: "user:a.roehrling" (2026-09-14T18:19:01.260Z)
 - `current` marks the item for the page being shown: inverted and bold, exposed as `aria-current="page"`
 - Vertical inline submenus stay open until toggled (trigger click, `Escape`, or the closing arrow key); horizontal flyouts also close on outside click or on blur outside the item
 - Focus moves into a submenu only when the user opens it (click or arrow key), never when it is opened through `defaultOpen`/`open`
-- `withBorder` (default `true`), `withBackground` (default `false`, transparent otherwise), and `fullWidth` (default `true`) toggle the outer `<nav>` container's appearance
+- `withBorder` (default `true`), `withBackground` (default `false`, transparent otherwise), `fullWidth` (default `true`), and `withSubmenuDividers` (default `true`; `false` removes the lines between submenu items, top-level dividers stay) toggle the outer `<nav>` container's appearance
 
 ---
 
 ## Code Conventions
 - Uses `cx()` from `src/utils/cx.utils.ts` to build the root `<nav>`'s class list and the item trigger/submenu modifier classes
-- BEM classes prefixed `eink-`: block `.eink-navigation`, elements `__list`; the item is its own block `.eink-navigation-item` with elements `__trigger`, `__icon`, `__label`, `__chevron`, `__submenu`, `__submenu-list`; modifiers `.eink-navigation--vertical`/`--horizontal`, `--no-border`, `--with-background`, `--full-width`, `.eink-navigation-item__trigger--open`, `.eink-navigation-item__trigger--current`, `.eink-navigation-item__submenu--inline`
+- BEM classes prefixed `eink-`: block `.eink-navigation`, elements `__list`; the item is its own block `.eink-navigation-item` with elements `__trigger`, `__icon`, `__label`, `__chevron`, `__submenu`, `__submenu-list`; modifiers `.eink-navigation--vertical`/`--horizontal`, `--no-border`, `--with-background`, `--full-width`, `--no-submenu-dividers`, `.eink-navigation-item__trigger--open`, `.eink-navigation-item__trigger--current`, `.eink-navigation-item__submenu--inline`
 - Imports its own stylesheet via `import "./navigation.component.css"`
 - Reuses the shared `Icon` component (`src/components/icons/icon.tsx`) for item icons and submenu chevrons
 - Uses React Context (`NavigationContext` for `onSelect`/root orientation, `NavigationListContext` for the current list's orientation) to coordinate nested items and lists instead of prop drilling

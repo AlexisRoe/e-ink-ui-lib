@@ -142,6 +142,13 @@
   border-top: var(--eink-border-thin);
 }
 
+.eink-navigation--no-submenu-dividers
+  .eink-navigation-item__submenu-list
+  .eink-navigation-item
+  + .eink-navigation-item {
+  border-top: none;
+}
+
 .eink-navigation--horizontal
   > .eink-navigation__list
   > .eink-navigation-item

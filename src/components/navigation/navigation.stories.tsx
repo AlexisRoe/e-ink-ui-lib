@@ -13,6 +13,7 @@ const meta = {
     },
     withBorder: { control: "boolean" },
     fullWidth: { control: "boolean" },
+    withSubmenuDividers: { control: "boolean" },
   },
 } satisfies Meta<typeof Navigation>;
 
@@ -122,6 +123,7 @@ export const NotFullWidth: Story = {
 export const TreeWithCurrentItem: Story = {
   args: {
     orientation: "vertical",
+    withSubmenuDividers: false,
     children: null,
   },
   render: function Render(args) {
