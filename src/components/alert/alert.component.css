@@ -43,6 +43,7 @@
 .eink-alert__description {
   margin-top: var(--eink-size-4);
   color: var(--eink-color-grey-40);
+  line-height: var(--eink-line-height-text);
 }
 
 .eink-alert__description--with-icon {
