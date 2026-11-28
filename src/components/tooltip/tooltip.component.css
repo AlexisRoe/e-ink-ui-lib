@@ -12,7 +12,7 @@
   text-decoration-line: underline;
   text-decoration-color: var(--eink-color-primary);
   text-decoration-thickness: var(--eink-border-width-medium);
-  text-underline-offset: var(--eink-size-4);
+  text-underline-offset: var(--eink-size-2);
 }
 
 .eink-tooltip__trigger--wavy {

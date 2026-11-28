@@ -13,6 +13,7 @@
   gap: var(--eink-size-12);
   font-family: inherit;
   font-size: var(--eink-font-size-default);
+  line-height: var(--eink-line-height-text);
 }
 
 .eink-list--unordered > .eink-list__item::before {

@@ -15,6 +15,7 @@ the base size.
 | `--eink-font-family-main` | `"JetBrains Mono", monospace` | Default UI font — body text, buttons, form controls, anything read on the e-ink display. Monospace keeps character widths predictable, which matters for e-ink's slow, flicker-prone redraws. |
 | `--eink-font-family-secondary` | `"Inter", sans-serif` | Secondary/supporting text where a proportional, higher-density sans-serif reads better, e.g. long-form prose or dense data labels. |
 | `--eink-font-size-default` | `var(--eink-size-16)` (16px) | Base body font size, applied to `body`. |
+| `--eink-line-height-text` | `1.5` | Line height of running text (`Text`, list items, wrapping table cells, alert descriptions). Leaves room for underlines such as the wavy `Tooltip` trigger. |
 
 `body` sets `font-family: var(--eink-font-family-main)` and
 `font-size: var(--eink-font-size-default)` by default, so components inherit

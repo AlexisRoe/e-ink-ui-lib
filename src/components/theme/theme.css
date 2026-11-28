@@ -85,6 +85,7 @@
   --eink-font-family-main: "JetBrains Mono", monospace;
   --eink-font-family-secondary: "Inter", sans-serif;
   --eink-font-size-default: var(--eink-size-16);
+  --eink-line-height-text: 1.5;
 
   --eink-border-width-thin: 1px;
   --eink-border-width-medium: 2px;

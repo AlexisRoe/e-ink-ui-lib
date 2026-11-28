@@ -51,5 +51,5 @@ created_by: "agent:claude-opus-5-5" (2026-11-28T12:00:00Z)
 ---
 
 ## Related Concepts
-- `Highlight` (`mono`) uses the same wavy underline tokens
+- `Highlight` (`mono`) uses the same wavy underline; the Tooltip trigger sits closer to the text (`--eink-size-2` offset) so it stays clear of the next line
 - `Modal` for content that needs actions or more space
