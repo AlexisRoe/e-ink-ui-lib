@@ -78,7 +78,7 @@
   min-width: 0;
   margin-left: var(--eink-size-16);
   border: none;
-  border-top: var(--eink-border-thin);
+  background-color: transparent;
 }
 
 .eink-navigation-item__submenu-list {

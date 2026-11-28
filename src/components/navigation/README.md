@@ -57,7 +57,7 @@ reviewed_by: "user:a.roehrling" (2026-09-14T18:19:01.260Z)
 
 ## Component-Specific CSS & Tokens
 - No custom properties beyond global theme tokens are defined (`--eink-color-*`, `--eink-border-*`, `--eink-size-*`, `--eink-font-size-default`, `--eink-z-index-modal`)
-- Notable structural classes: `.eink-navigation-item__submenu` (absolutely positioned flyout using `--eink-z-index-modal`) vs. `.eink-navigation-item__submenu--inline` (static, indented, top-bordered for the vertical inline case); nested-submenu positioning rules for horizontal vs. vertical orientations
+- Notable structural classes: `.eink-navigation-item__submenu` (absolutely positioned flyout using `--eink-z-index-modal`) vs. `.eink-navigation-item__submenu--inline` (static, indented, transparent and without its own border for the vertical inline case); nested-submenu positioning rules for horizontal vs. vertical orientations
 
 ---
 
