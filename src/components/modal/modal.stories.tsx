@@ -157,3 +157,58 @@ export const MultipleModals: Story = {
     return <Demo />;
   },
 };
+
+/** For two people sitting face to face: the button turns the modal to the other side. */
+export const FaceToFace: Story = {
+  args: { open: false, title: "Menu" },
+  render: () => {
+    function Demo() {
+      const [open, setOpen] = useState(false);
+      const [flipped, setFlipped] = useState(false);
+
+      return (
+        <>
+          <Button onClick={() => setOpen(true)}>Open menu</Button>
+          <Modal
+            open={open}
+            title="Menu"
+            flipped={flipped}
+            onTurn={() => setFlipped(!flipped)}
+            onClosed={() => setOpen(false)}
+            closeOnEscape
+          >
+            <p>Turn this dialog to the other player.</p>
+            <Modal.CloseButton>Back to game</Modal.CloseButton>
+          </Modal>
+        </>
+      );
+    }
+
+    return <Demo />;
+  },
+};
+
+/** Title and footer stay in place while the body scrolls. */
+export const ScrollingBody: Story = {
+  args: { open: false, title: "Rules" },
+  render: () => {
+    function Demo() {
+      const [open, setOpen] = useState(false);
+
+      return (
+        <>
+          <Button onClick={() => setOpen(true)}>Open rules</Button>
+          <Modal open={open} title="Rules" scrollBody onClosed={() => setOpen(false)}>
+            <Modal.Close />
+            {Array.from({ length: 30 }, (_, index) => index + 1).map((rule) => (
+              <p key={rule}>Rule {rule}</p>
+            ))}
+            <Modal.CloseButton>Close</Modal.CloseButton>
+          </Modal>
+        </>
+      );
+    }
+
+    return <Demo />;
+  },
+};

@@ -17,3 +17,23 @@
   min-height: 0;
   overflow: auto;
 }
+
+/* All panels share one grid cell, which is as high as the highest of them. */
+.eink-tabs__panels {
+  display: grid;
+  grid-template: minmax(0, auto) / minmax(0, 1fr);
+}
+
+.eink-tabs__panels > .eink-tabs__content {
+  grid-area: 1 / 1;
+}
+
+.eink-tabs__content--hidden {
+  visibility: hidden;
+}
+
+.eink-tabs--full-height .eink-tabs__panels {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}

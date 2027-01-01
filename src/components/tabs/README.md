@@ -21,6 +21,7 @@ reviewed_by: "user:a.roehrling" (2026-09-14T18:19:01.260Z)
 - `defaultId` selects which tab is active on first render, defaulting to the first `Tabs.Item`'s `id` if omitted.
 - `onChange(id)` is called whenever a different tab is clicked.
 - `fullHeight` makes the component and its active content panel fill the available height of its parent (content becomes scrollable via `overflow: auto`).
+- `keepMounted` renders all panels in one grid cell: the area is as high as the highest panel, switching tabs moves nothing else, and panels keep their state. In this mode the row follows the ARIA tab pattern (`tablist`, `tab`, `tabpanel`, named by `label`) with arrow keys, Home and End.
 
 ---
 

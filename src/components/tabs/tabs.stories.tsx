@@ -8,6 +8,8 @@ const meta = {
   argTypes: {
     defaultId: { control: "text" },
     fullHeight: { control: "boolean" },
+    keepMounted: { control: "boolean" },
+    label: { control: "text" },
   },
 } satisfies Meta<typeof Tabs>;
 
@@ -64,6 +66,26 @@ export const NoDefaultId: Story = {
         Selects the first tab (Overview) when no defaultId is set.
       </Tabs.Content>
       <Tabs.Content id="details">Granular line items and timestamps.</Tabs.Content>
+    </Tabs>
+  ),
+};
+
+/** All panels stay mounted, so the area keeps its height and switching tabs moves nothing. */
+export const KeepMounted: Story = {
+  args: {
+    keepMounted: true,
+    label: "Settings groups",
+  },
+  render: (args) => (
+    <Tabs {...args}>
+      <Tabs.Item id="players">Players</Tabs.Item>
+      <Tabs.Item id="display">Display</Tabs.Item>
+      <Tabs.Content id="players">One line.</Tabs.Content>
+      <Tabs.Content id="display">
+        <p>This panel is higher.</p>
+        <p>The first one leaves the space free that this one needs.</p>
+        <p>Nothing below the tabs moves.</p>
+      </Tabs.Content>
     </Tabs>
   ),
 };

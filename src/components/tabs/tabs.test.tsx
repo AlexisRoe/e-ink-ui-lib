@@ -60,4 +60,36 @@ describe("Tabs", () => {
     const { container } = renderTabs({ fullHeight: true });
     expect(container.querySelector(".eink-tabs")).toHaveClass("eink-tabs--full-height");
   });
+
+  it("keeps every panel mounted and links it to its tab with keepMounted", () => {
+    renderTabs({ keepMounted: true, label: "Account" });
+    expect(screen.getByRole("tablist", { name: "Account" })).toBeInTheDocument();
+    expect(screen.getAllByRole("tab")).toHaveLength(3);
+    expect(screen.getByRole("tabpanel", { name: "Overview" })).toHaveTextContent(
+      "Overview content",
+    );
+    expect(screen.getByText("Details content")).toHaveAttribute("aria-hidden", "true");
+
+    fireEvent.click(screen.getByRole("tab", { name: "Details" }));
+    expect(screen.getByRole("tab", { name: "Details" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tabpanel", { name: "Details" })).toHaveTextContent("Details content");
+    expect(screen.getByText("Overview content")).toHaveClass("eink-tabs__content--hidden");
+  });
+
+  it.each([
+    ["ArrowRight", "overview", "Details"],
+    ["ArrowRight", "billing", "Overview"],
+    ["ArrowLeft", "overview", "Billing"],
+    ["Home", "billing", "Overview"],
+    ["End", "overview", "Billing"],
+  ])("selects and focuses a tab with %s from %s with keepMounted", (key, defaultId, name) => {
+    const onChange = vi.fn();
+    renderTabs({ keepMounted: true, defaultId, onChange });
+    fireEvent.keyDown(screen.getByRole("tablist"), { key: "x" });
+    expect(onChange).not.toHaveBeenCalled();
+
+    fireEvent.keyDown(screen.getByRole("tablist"), { key });
+    expect(screen.getByRole("tab", { name })).toHaveFocus();
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(name.toLowerCase());
+  });
 });

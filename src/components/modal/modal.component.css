@@ -42,6 +42,20 @@
   gap: var(--eink-size-16);
 }
 
+/* The dialog itself only takes the focus to be announced; its frame already stands out. */
+.eink-modal:focus {
+  outline: none;
+}
+
+.eink-modal--flipped {
+  transform: rotate(180deg);
+}
+
+.eink-modal--scroll-body {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+
 .eink-modal--sm {
   max-width: var(--eink-size-320);
 }
@@ -62,12 +76,18 @@
   font-size: var(--eink-size-20);
 }
 
-.eink-modal__close {
+.eink-modal__controls {
   grid-area: close;
+  display: flex;
+  gap: var(--eink-size-8);
 }
 
 .eink-modal__body {
   grid-area: body;
+}
+
+.eink-modal--scroll-body .eink-modal__body {
+  overflow: auto;
 }
 
 .eink-modal__footer {

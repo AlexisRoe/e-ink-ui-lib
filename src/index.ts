@@ -113,7 +113,9 @@ export type { IconName } from "./components/icons/icons";
 export {
   IconAlertCircle,
   IconAlertTriangle,
+  IconArrowBackUp,
   IconArrowDown,
+  IconArrowForwardUp,
   IconArrowLeft,
   IconArrowRight,
   IconArrowUp,
@@ -142,6 +144,7 @@ export {
   IconEyeOff,
   IconFile,
   IconFilter,
+  IconFocusCentered,
   IconFolder,
   IconHeart,
   IconHelpCircle,
@@ -159,6 +162,7 @@ export {
   IconPlus,
   IconPrinter,
   IconRefresh,
+  IconRotateClockwise,
   IconSearch,
   IconSettings,
   IconShare,
@@ -169,6 +173,8 @@ export {
   IconUser,
   IconUsers,
   IconX,
+  IconZoomIn,
+  IconZoomOut,
   iconNames,
   iconRegistry,
 } from "./components/icons/icons";
@@ -285,6 +291,8 @@ export type { RichTextProps, RichTextSegment } from "./components/rich-text/rich
 export { parseRichText, RichText } from "./components/rich-text/rich-text.component";
 export type { ScheduleProps } from "./components/schedule/schedule.component";
 export { Schedule } from "./components/schedule/schedule.component";
+export type { ScreenRefreshProps } from "./components/screen-refresh/screen-refresh.component";
+export { ScreenRefresh } from "./components/screen-refresh/screen-refresh.component";
 export type {
   SegmentedItemProps,
   SegmentedProps,
@@ -401,7 +409,14 @@ export { useOrientation } from "./hooks/use-orientation/use-orientation.hook";
 export { usePageLeave } from "./hooks/use-page-leave/use-page-leave.hook";
 export { usePreferredLanguage } from "./hooks/use-preferred-language/use-preferred-language.hook";
 export { usePrevious } from "./hooks/use-previous/use-previous.hook";
+export type {
+  ScreenRefreshFrame,
+  ScreenRefreshState,
+  UseScreenRefreshOptions,
+} from "./hooks/use-screen-refresh/use-screen-refresh.hook";
+export { useScreenRefresh } from "./hooks/use-screen-refresh/use-screen-refresh.hook";
 export { useSessionStorage } from "./hooks/use-session-storage/use-session-storage.hook";
+export { useStableCallback } from "./hooks/use-stable-callback/use-stable-callback.hook";
 export { useThrottle } from "./hooks/use-throttle/use-throttle.hook";
 export { useTimeout } from "./hooks/use-timeout/use-timeout.hook";
 export { useToggle } from "./hooks/use-toggle/use-toggle.hook";
@@ -417,6 +432,7 @@ export type { Rng } from "./utils/array.utils";
 export { move, scramble, shuffle } from "./utils/array.utils";
 export type { CalendarAppointment } from "./utils/calendar.utils";
 export type { ChartDataset, ChartReferenceLine } from "./utils/chart.utils";
+export { cx } from "./utils/cx.utils";
 export { downloadFile } from "./utils/download.utils";
 export type {
   QRCodeContactValue,
@@ -430,3 +446,5 @@ export type {
   QRCodeValue,
   QRCodeWifiValue,
 } from "./utils/qrcode-payload.utils";
+export type { UpdatableRegistration } from "./utils/update-checks.utils";
+export { scheduleUpdateChecks } from "./utils/update-checks.utils";

@@ -1,4 +1,5 @@
 .eink-radio-input {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--eink-size-8);
@@ -67,7 +68,7 @@
 }
 
 .eink-radio-input__input:checked ~ .eink-radio-input__circle .eink-radio-input__dot {
-  visibility: visible;
+  visibility: inherit;
 }
 
 .eink-radio-input__input:disabled ~ .eink-radio-input__circle .eink-radio-input__dot {

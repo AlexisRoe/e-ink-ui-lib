@@ -22,13 +22,16 @@ reviewed_by: "user:a.roehrling" (2026-09-14T18:19:01.260Z)
 - `Modal.Close` is a naked icon ("X") button on the title row; `Modal.CloseButton` (outlined) and `Modal.ActionButton` (filled) render in the footer, in that order, only if present among children.
 - `size` (`"sm" | "md" | "xl"`, default `"md"`) controls max-width; `overlay` (`"white" | "black" | "transparent" | "semi-transparent"`, default `"semi-transparent"`) controls the backdrop color.
 - Clicking the overlay (outside the dialog) or any of the close controls calls `onClosed`; clicking `Modal.ActionButton` calls `onAccept`. Existing `onClick` handlers on those child buttons are preserved and chained via `cloneElement`.
+- The dialog is named by its title (unless it gets an `aria-label`) and takes the focus when it opens, unless its content already has it. `closeOnEscape` makes Escape call `onClosed`; `closeOnOverlayClick={false}` ignores clicks beside the dialog.
+- `flipped` turns the dialog upside down for face-to-face use of one tablet; `onTurn` adds a button next to the title that hands it to the other person (`turnLabel` names it).
+- `scrollBody` keeps title and footer in place and scrolls only the body.
 - Clicking the overlay itself (not the dialog) triggers close, checked via `event.target === event.currentTarget`.
 
 ---
 
 ## Code Conventions
 - Uses `cx()` from `src/utils/cx.utils.ts` for className merging on `Modal`, `Modal.Close`, `Modal.CloseButton`, and `Modal.ActionButton`.
-- BEM classes prefixed `eink-`: `.eink-modal-overlay` with `--white`/`--black`/`--transparent`/`--semi-transparent` modifiers, `.eink-modal` with `--sm`/`--md`/`--xl` size modifiers, `.eink-modal__title`, `.eink-modal__close`, `.eink-modal__body`, `.eink-modal__footer`, `.eink-modal__close-button`, `.eink-modal__action-button`.
+- BEM classes prefixed `eink-`: `.eink-modal-overlay` with `--white`/`--black`/`--transparent`/`--semi-transparent` modifiers, `.eink-modal` with `--sm`/`--md`/`--xl` size modifiers, `--flipped`/`--scroll-body` modifiers, `.eink-modal__title`, `.eink-modal__controls` (turn and close buttons), `.eink-modal__turn`, `.eink-modal__close`, `.eink-modal__body`, `.eink-modal__footer`, `.eink-modal__close-button`, `.eink-modal__action-button`.
 - Imports its own `modal.component.css` directly.
 - Built on the shared `Button` component (`Button.IconNaked`, `Button.Outlined`, and default `Button` for the action button) from `../button/button.component`.
 - Uses `createPortal` from `react-dom` together with `useModalContainer()` from `./modal.provider`.
@@ -44,6 +47,7 @@ reviewed_by: "user:a.roehrling" (2026-09-14T18:19:01.260Z)
 ---
 
 ## Limits & Restrictions
+- With `closeOnEscape` on several stacked modals, Escape closes all of them; set it on the topmost only.
 - Requires an ancestor `ModalProvider` — a `Modal` rendered without one renders nothing at all, silently.
 - `Modal` renders nothing internally while `open` is `false`; it does not keep its body mounted/hidden, so any internal state inside its children resets each time it's reopened.
 - `Modal.Close`, `Modal.CloseButton`, and `Modal.ActionButton` must be found among `Modal`'s direct children (via `Children.toArray` + type check) to be wired up and slotted — they're stripped from the regular `body` content and re-inserted into their grid areas.

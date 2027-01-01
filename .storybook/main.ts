@@ -11,5 +11,10 @@ const config: StorybookConfig = {
     menuOnboardingChecklist: false,
     sidebarOnboardingChecklist: false,
   },
+  // The library's asset URLs are relative to dist/index.css; in Storybook they break lazy stylesheets.
+  viteFinal: (config) => ({
+    ...config,
+    experimental: { ...config.experimental, renderBuiltUrl: undefined },
+  }),
 };
 export default config;
