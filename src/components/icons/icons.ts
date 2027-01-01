@@ -1,7 +1,9 @@
 import {
   IconAlertCircle,
   IconAlertTriangle,
+  IconArrowBackUp,
   IconArrowDown,
+  IconArrowForwardUp,
   IconArrowLeft,
   IconArrowRight,
   IconArrowUp,
@@ -32,6 +34,7 @@ import {
   IconEyeOff,
   IconFile,
   IconFilter,
+  IconFocusCentered,
   IconFolder,
   IconHeart,
   IconHelpCircle,
@@ -51,6 +54,7 @@ import {
   IconPlus,
   IconPrinter,
   IconRefresh,
+  IconRotateClockwise,
   IconSearch,
   IconSettings,
   IconShare,
@@ -61,11 +65,13 @@ import {
   IconUser,
   IconUsers,
   IconX,
+  IconZoomIn,
+  IconZoomOut,
 } from "@tabler/icons-react";
 import type { ComponentProps } from "react";
 
 /**
- * Registry of the 50 most commonly used Tabler icons, keyed by a stable,
+ * Registry of commonly used Tabler icons, keyed by a stable,
  * kebab-case name.
  *
  * Components that accept an icon (for example {@link "../Button/Button"})
@@ -136,6 +142,12 @@ export const iconRegistry = {
   bug: IconBug,
   "device-ipad-horizontal-search": IconDeviceIpadHorizontalSearch,
   "photo-alt": IconPhotoAlt,
+  undo: IconArrowBackUp,
+  redo: IconArrowForwardUp,
+  "zoom-in": IconZoomIn,
+  "zoom-out": IconZoomOut,
+  "focus-centered": IconFocusCentered,
+  "rotate-clockwise": IconRotateClockwise,
 } as const;
 
 /** Names of every icon available in {@link iconRegistry}. */
@@ -158,7 +170,9 @@ export const iconNames = Object.keys(iconRegistry) as IconName[];
 export {
   IconAlertCircle,
   IconAlertTriangle,
+  IconArrowBackUp,
   IconArrowDown,
+  IconArrowForwardUp,
   IconArrowLeft,
   IconArrowRight,
   IconArrowUp,
@@ -189,6 +203,7 @@ export {
   IconEyeOff,
   IconFile,
   IconFilter,
+  IconFocusCentered,
   IconFolder,
   IconHeart,
   IconHelpCircle,
@@ -208,6 +223,7 @@ export {
   IconPlus,
   IconPrinter,
   IconRefresh,
+  IconRotateClockwise,
   IconSearch,
   IconSettings,
   IconShare,
@@ -218,4 +234,6 @@ export {
   IconUser,
   IconUsers,
   IconX,
+  IconZoomIn,
+  IconZoomOut,
 } from "@tabler/icons-react";

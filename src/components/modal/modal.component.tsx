@@ -5,7 +5,7 @@ import type {
   ReactElement,
   ReactNode,
 } from "react";
-import { Children, cloneElement, isValidElement } from "react";
+import { Children, cloneElement, isValidElement, useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { cx } from "../../utils/cx.utils";
 import { Button } from "../button/button.component";
@@ -33,6 +33,24 @@ export interface ModalProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"
   onClosed?: () => void;
   /** Called when {@link Modal.ActionButton} is clicked. */
   onAccept?: () => void;
+  /** Whether the Escape key calls `onClosed`. Defaults to `false`. */
+  closeOnEscape?: boolean;
+  /** Whether a click on the overlay calls `onClosed`. Defaults to `true`. */
+  closeOnOverlayClick?: boolean;
+  /**
+   * Keeps title and footer in place and scrolls only the body when the content is too high.
+   * Defaults to `false`, where the whole modal scrolls.
+   */
+  scrollBody?: boolean;
+  /**
+   * Turns the modal upside down, for two people sitting face to face at one tablet.
+   * Defaults to `false`.
+   */
+  flipped?: boolean;
+  /** Shows a button next to the title that calls this, to turn the modal to the other person. */
+  onTurn?: () => void;
+  /** Accessible label of the turn button. Defaults to `"Turn to the other side"`. */
+  turnLabel?: string;
 }
 
 /** Props accepted by {@link Modal.Close}. */
@@ -130,6 +148,12 @@ function withClick(
  * {@link Modal.ActionButton} always render in their fixed slots no matter
  * where they appear among `children`.
  *
+ * The dialog is named by its title and takes the focus when it opens, unless
+ * something inside it already has it.
+ *
+ * For two people sitting face to face, `flipped` turns the modal upside down
+ * and `onTurn` adds a button that hands it to the other person.
+ *
  * @example
  * ```tsx
  * <Modal
@@ -144,6 +168,13 @@ function withClick(
  *   <Modal.ActionButton>Delete</Modal.ActionButton>
  * </Modal>
  * ```
+ *
+ * @example
+ * ```tsx
+ * <Modal open title="Menu" flipped={flipped} onTurn={() => setFlipped(!flipped)}>
+ *   …
+ * </Modal>
+ * ```
  */
 export function Modal({
   className,
@@ -153,12 +184,39 @@ export function Modal({
   open,
   onClosed,
   onAccept,
+  closeOnEscape = false,
+  closeOnOverlayClick = true,
+  scrollBody = false,
+  flipped = false,
+  onTurn,
+  turnLabel = "Turn to the other side",
   children,
   ...rest
 }: ModalProps) {
   const container = useModalContainer();
+  const titleId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const isShown = open && container !== null;
 
-  if (!open || !container) {
+  useEffect(() => {
+    const dialog = dialogRef.current;
+
+    if (isShown && dialog && !dialog.contains(document.activeElement)) dialog.focus();
+  }, [isShown]);
+
+  useEffect(() => {
+    if (!isShown || !closeOnEscape) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClosed?.();
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isShown, closeOnEscape, onClosed]);
+
+  if (!isShown) {
     return null;
   }
 
@@ -177,7 +235,7 @@ export function Modal({
   );
 
   const handleOverlayClick = (event: MouseEvent<HTMLDivElement>) => {
-    if (event.target === event.currentTarget) {
+    if (closeOnOverlayClick && event.target === event.currentTarget) {
       onClosed?.();
     }
   };
@@ -190,13 +248,35 @@ export function Modal({
       onClick={handleOverlayClick}
     >
       <div
-        className={cx(`eink-modal eink-modal--${size}`, [className ?? "", !!className])}
+        ref={dialogRef}
+        className={cx(
+          `eink-modal eink-modal--${size}`,
+          ["eink-modal--scroll-body", scrollBody],
+          ["eink-modal--flipped", flipped],
+          [className ?? "", !!className],
+        )}
         role="dialog"
         aria-modal="true"
+        aria-labelledby={rest["aria-label"] === undefined ? titleId : undefined}
+        tabIndex={-1}
         {...rest}
       >
-        <div className="eink-modal__title">{title}</div>
-        {close}
+        <div id={titleId} className="eink-modal__title">
+          {title}
+        </div>
+        {(onTurn || close) && (
+          <div className="eink-modal__controls">
+            {onTurn && (
+              <Button.IconNaked
+                icon="refresh"
+                aria-label={turnLabel}
+                className="eink-modal__turn"
+                onClick={onTurn}
+              />
+            )}
+            {close}
+          </div>
+        )}
         <div className="eink-modal__body">{body}</div>
         {(closeButton || actionButton) && (
           <div className="eink-modal__footer">

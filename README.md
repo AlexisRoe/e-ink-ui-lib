@@ -129,6 +129,32 @@ renderWithProviders(<MyScreen />);
 Vite or webpack resolve and emit them automatically. If you copy `style.css` manually, copy the
 `.ttf` files with it. A strict CSP only needs `font-src 'self'`; `data:` is not required.
 
+#### Styles without fonts and reset
+
+`style.css` also contains the fonts and a global reset for the whole page (no transitions, shadows,
+scrollbars or focus outlines). An app with its own font or base styles can load only the tokens and the
+components it uses, and set the tokens to its own theme:
+
+```ts
+import "e-ink-ui-lib/css/tokens.css";
+import "e-ink-ui-lib/css/button.css";
+import "e-ink-ui-lib/css/modal.css";
+```
+
+There is one file per component folder. Components that build on others need their styles too, e.g.
+`modal.css` needs `button.css`.
+
+#### Bundle size
+
+The package has one file per module, so bundlers only include what you import. Every component with an
+icon brings the icon registry along (about 4 kB gzipped); import single icons such as `IconRefresh` to
+avoid it.
+
+#### Installed web apps (PWA)
+
+`scheduleUpdateChecks(registration, intervalMs)` looks for a new version on start, at an interval, when
+the app becomes visible and when the connection returns.
+
 #### Strict CSP and Trusted Types
 
 The library itself uses no `eval`, `new Function`, `innerHTML` or `dangerouslySetInnerHTML`, so it works
@@ -171,7 +197,7 @@ The library does not ship this policy because the allowed URLs are specific to e
   entirely from the exported components, showing how they combine in realistic screens.
 - **`src/utils/`** — framework-agnostic helpers (e.g. the `cx` className-merge helper, form validators),
   not part of the public API unless re-exported.
-- **`src/hooks/`** — one folder per hook (`use-foo/use-foo.hook.ts` + `use-foo.hook.test.ts`), 26
+- **`src/hooks/`** — one folder per hook (`use-foo/use-foo.hook.ts` + `use-foo.hook.test.ts`),
   dependency-free React hooks exported from `src/index.ts` alongside the components.
 - **`src/tokens/`** — design tokens (`--eink-size-*`, `--eink-color-*`, `--eink-border-*`) documented as
   Storybook pages; every component styles itself from these tokens instead of hardcoded values.

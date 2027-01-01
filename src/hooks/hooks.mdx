@@ -155,3 +155,12 @@ Not part of uidotdev/usehooks; extracted from a consuming app.
   const download = useDownload();
   download(JSON.stringify(data), "export.json", "application/json");
   ```
+- **`useScreenRefresh({ step?, every?, frameMs? })`** — black, then white frame that clears ghost images, on request and every few steps; render it with `<ScreenRefresh>`.
+  ```tsx
+  const { frame, refresh } = useScreenRefresh({ step: turns, every: 10 });
+  // … <ScreenRefresh frame={frame} />
+  ```
+- **`useStableCallback(callback)`** — function with a stable identity that always calls the latest `callback`.
+  ```tsx
+  const onPick = useStableCallback((id: string) => select(id, filter));
+  ```

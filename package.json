@@ -1,6 +1,6 @@
 {
   "name": "e-ink-ui-lib",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "UI library for e-ink screens and tablets",
   "keywords": [
     "react",
@@ -40,7 +40,8 @@
       "import": "./dist/testing.js",
       "require": "./dist/testing.cjs"
     },
-    "./style.css": "./dist/index.css"
+    "./style.css": "./dist/index.css",
+    "./css/*.css": "./dist/css/*.css"
   },
   "scripts": {
     "dev": "vite",

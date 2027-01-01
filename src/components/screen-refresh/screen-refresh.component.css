@@ -1,0 +1,13 @@
+.eink-screen-refresh {
+  position: fixed;
+  inset: 0;
+  z-index: var(--eink-z-index-refresh);
+}
+
+.eink-screen-refresh--black {
+  background-color: var(--eink-color-refresh-black);
+}
+
+.eink-screen-refresh--white {
+  background-color: var(--eink-color-refresh-white);
+}

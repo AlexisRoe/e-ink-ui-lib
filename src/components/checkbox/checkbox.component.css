@@ -1,4 +1,5 @@
 .eink-checkbox {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--eink-font-size-default);
@@ -63,7 +64,7 @@
 }
 
 .eink-checkbox__input:checked ~ .eink-checkbox__box .eink-checkbox__check {
-  visibility: visible;
+  visibility: inherit;
 }
 
 .eink-checkbox__input:disabled ~ .eink-checkbox__box .eink-checkbox__check {

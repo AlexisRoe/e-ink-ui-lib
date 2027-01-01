@@ -39,6 +39,8 @@ Utility files use `<name>.utils.ts` and live in `src/utils/`, each with a co-loc
 ## Architecture notes
 
 - `theme.provider.tsx` (`src/components/theme/`) exposes `ThemeProvider`/`useTheme` and imports `theme.css` (the design tokens: `--eink-size-*`, `--eink-color-*`, `--eink-border-*`, font-faces). `theme.css` is also imported globally in `.storybook/preview.tsx` so stories render styled without needing `ThemeProvider` ancestry.
+- `theme.css` holds the font-faces and the global reset and imports `tokens.css`, the design tokens alone. New tokens go into `tokens.css`.
+- The build emits one file per module (`preserveModules` in `vite.config.ts`), so consumers only bundle what they import, and copies `tokens.css` and every `<name>.component.css` to `dist/css/<name>.css`.
 - `cx` (`src/utils/cx.utils.ts`) is the shared className-merge helper: `cx(base, [className, condition], ...)`. Every component that conditionally merges classes must use this — never reimplement `.filter(Boolean).join(" ")` locally.
 - Icons live in `src/components/icons/` (`icon.tsx` component + `icons.ts` registry built on `@tabler/icons-react`); only exported icon names should be used to keep the icon set curated.
 
@@ -51,7 +53,7 @@ Utility files use `<name>.utils.ts` and live in `src/utils/`, each with a co-loc
 ## CSS conventions
 
 - BEM-style classes prefixed `eink-`: block `.eink-button`, element `.eink-button__icon`, modifier `.eink-button--filled`. Never use raw/generic class names.
-- Never hardcode sizes, colors, or borders — use the design tokens from `theme.css` (`var(--eink-size-*)`, `var(--eink-color-*)`, `var(--eink-border-*)`). Add a new token there instead of a one-off literal.
+- Never hardcode sizes, colors, or borders — use the design tokens from `tokens.css` (`var(--eink-size-*)`, `var(--eink-color-*)`, `var(--eink-border-*)`). Add a new token there instead of a one-off literal.
 - One `<component>.component.css` per component, imported directly by its `.component.tsx` (`import "./button.component.css"`).
 
 ## Storybook conventions
