@@ -13,8 +13,7 @@ import "./button.component.css";
  * enforces this so passing both is a compile-time error.
  */
 export type ButtonIconSlotProps =
-  | { iconLeft?: IconName; iconRight?: never }
-  | { iconLeft?: never; iconRight?: IconName };
+  { iconLeft?: IconName; iconRight?: never } | { iconLeft?: never; iconRight?: IconName };
 
 /** Sizes accepted by every button variant. Defaults to `"md"`. */
 export type ButtonSize = "sm" | "md" | "xl";
