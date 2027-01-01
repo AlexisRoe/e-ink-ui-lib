@@ -11,15 +11,7 @@ import "./barcode.component.css";
  * (`"code128"`) use cases.
  */
 export type BarcodeFormat =
-  | "code128"
-  | "code39"
-  | "ean13"
-  | "ean8"
-  | "upc"
-  | "itf14"
-  | "msi"
-  | "pharmacode"
-  | "codabar";
+  "code128" | "code39" | "ean13" | "ean8" | "upc" | "itf14" | "msi" | "pharmacode" | "codabar";
 
 /** Props accepted by {@link Barcode}. */
 export interface BarcodeProps {

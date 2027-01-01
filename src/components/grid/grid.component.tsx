@@ -12,8 +12,7 @@ import "./grid.component.css";
  * container allows, reflowing as it's resized.
  */
 export type GridColumnsProps =
-  | { columns?: number; minColumnWidth?: never }
-  | { minColumnWidth?: number; columns?: never };
+  { columns?: number; minColumnWidth?: never } | { minColumnWidth?: number; columns?: never };
 
 /** Props accepted by {@link Grid}. */
 export type GridProps = HTMLAttributes<HTMLDivElement> &

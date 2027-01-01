@@ -9,12 +9,7 @@ export type FlexGap = "sm" | "md" | "xl";
 
 /** `justify-content` values accepted by {@link Flex}. */
 export type FlexJustify =
-  | "start"
-  | "center"
-  | "end"
-  | "space-between"
-  | "space-around"
-  | "space-evenly";
+  "start" | "center" | "end" | "space-between" | "space-around" | "space-evenly";
 
 /** `align-items` values accepted by {@link Flex}. */
 export type FlexAlign = "start" | "center" | "end" | "stretch" | "baseline";
@@ -24,8 +19,7 @@ export type FlexAlign = "start" | "center" | "end" | "stretch" | "baseline";
  * `row` is the default direction when neither is given.
  */
 export type FlexDirectionProps =
-  | { row?: boolean; column?: never }
-  | { column?: boolean; row?: never };
+  { row?: boolean; column?: never } | { column?: boolean; row?: never };
 
 /** Props accepted by {@link Flex}. */
 export type FlexProps = HTMLAttributes<HTMLDivElement> &
